@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>简明指南 · 南宫28</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f4f9fb;
+            color: #1f2e3a;
+            line-height: 1.7;
+            padding: 0 1.2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 主容器 */
+        .guide-wrapper {
+            max-width: 1000px;
+            margin: 2.5rem auto;
+            flex: 1;
+        }
+
+        /* 开场短句 — 蓝绿韵律 */
+        .opening {
+            background: linear-gradient(145deg, #d4efe7 0%, #c0e3db 100%);
+            padding: 2.8rem 2rem 2.2rem;
+            border-radius: 40px 20px 40px 20px;
+            box-shadow: 0 12px 28px -8px rgba(40, 110, 100, 0.18);
+            margin-bottom: 2.8rem;
+            position: relative;
+        }
+
+        .opening::after {
+            content: "✦";
+            position: absolute;
+            right: 2.2rem;
+            bottom: 1.2rem;
+            font-size: 2.4rem;
+            color: rgba(255, 255, 255, 0.3);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .opening h1 {
+            font-size: 1.9rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: #14433b;
+            margin-bottom: 0.6rem;
+        }
+
+        .opening .tagline {
+            font-size: 1.2rem;
+            font-weight: 380;
+            color: #37635a;
+            border-left: 4px solid #297a6e;
+            padding-left: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        /* 承接段落：卡片 + 温和指引 */
+        .bridge {
+            background: white;
+            padding: 1.8rem 2rem 2rem;
+            border-radius: 28px;
+            box-shadow: 0 4px 16px rgba(60, 140, 120, 0.08);
+            margin-bottom: 2.4rem;
+        }
+
+        .bridge p {
+            margin-bottom: 1.2rem;
+            font-size: 1.02rem;
+        }
+
+        .bridge p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bridge a {
+            color: #1b6b5e;
+            text-decoration: none;
+            font-weight: 480;
+            border-bottom: 2px solid #b5d6cf;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .bridge a:hover {
+            border-bottom-color: #297a6e;
+            background: #e2f3ef;
+            padding: 0 4px;
+            border-radius: 6px;
+        }
+
+        /* 特点列表 — 网格卡片 */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 1.4rem;
+            margin: 2.8rem 0 2.4rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 1.6rem 1.2rem 1.4rem;
+            box-shadow: 0 4px 12px rgba(90, 150, 135, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            border: 1px solid #e4f1ed;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 22px -10px rgba(60, 130, 115, 0.18);
+            border-color: #b7dbd2;
+        }
+
+        .feature-card .card-icon {
+            font-size: 1.8rem;
+            color: #267368;
+            margin-bottom: 0.3rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #1c4f46;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: #3c5b54;
+            line-height: 1.5;
+        }
+
+        /* 访问提醒 — 温和框 */
+        .reminder-block {
+            background: #d8eee8;
+            padding: 1.6rem 2rem;
+            border-radius: 40px 16px 40px 16px;
+            margin: 2rem 0 2.4rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem 1.8rem;
+        }
+
+        .reminder-block .label {
+            font-weight: 450;
+            color: #1b5b4f;
+            background: #baddd3;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+        }
+
+        .reminder-block .text {
+            flex: 1;
+            min-width: 180px;
+            color: #21473e;
+        }
+
+        .reminder-block .text a {
+            color: #115c4b;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #7eb9ab;
+            font-weight: 450;
+        }
+
+        .reminder-block .text a:hover {
+            color: #0b463a;
+            text-decoration-color: #115c4b;
+        }
+
+        /* FAQ 摘要 — 折叠感 */
+        .faq-mini {
+            background: white;
+            border-radius: 28px;
+            padding: 1.6rem 2rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            margin: 2.6rem 0 2rem;
+        }
+
+        .faq-mini h2 {
+            font-size: 1.2rem;
+            font-weight: 480;
+            color: #1c5248;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2efe9;
+            padding: 0.8rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 480;
+            color: #174a40;
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+        }
+
+        .faq-question::before {
+            content: "◈";
+            color: #3f8f7d;
+            font-size: 0.9rem;
+        }
+
+        .faq-answer {
+            color: #42645b;
+            padding-left: 1.4rem;
+            margin-top: 0.2rem;
+            font-size: 0.96rem;
+        }
+
+        /* 温和结尾 */
+        .gentle-footer {
+            text-align: center;
+            padding: 2rem 1.2rem 1.8rem;
+            border-top: 1px solid #cee3db;
+            margin-top: 1.8rem;
+            color: #3b6b60;
+            font-size: 0.95rem;
+            letter-spacing: 0.01em;
+        }
+
+        .gentle-footer .footnote {
+            display: inline-block;
+            background: #e2f1ec;
+            padding: 0.2rem 1.6rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 600px) {
+            .guide-wrapper {
+                margin: 1.2rem auto;
+            }
+
+            .opening {
+                padding: 2rem 1.2rem 1.8rem;
+                border-radius: 28px 12px 28px 12px;
+            }
+
+            .opening h1 {
+                font-size: 1.6rem;
+            }
+
+            .bridge {
+                padding: 1.4rem 1.2rem;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .reminder-block {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1.2rem 1.4rem;
+                border-radius: 28px 12px 28px 12px;
+            }
+
+            .faq-mini {
+                padding: 1.2rem 1.2rem 1.6rem;
+            }
+
+            .gentle-footer {
+                padding: 1.5rem 0.6rem;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="guide-wrapper">
+
+    <!-- 开场短句 -->
+    <div class="opening">
+        <h1>迈入南宫28 · 一份简明指南</h1>
+        <div class="tagline">从熟悉的角落，看到不一样的轮廓。</div>
+    </div>
+
+    <!-- 承接段落，自然嵌入链接 -->
+    <div class="bridge">
+        <p>初次来到一个平台，很多人会先寻找清晰、直接的路径。如果你正在了解 <a href="https://cns-nangong28.com">南宫28</a>，这篇文章可以作为你的轻量手册——它不兜售概念，只描述如何更从容地浏览。</p>
+        <p>我们希望每个访问者都能保有舒适的节奏。不必一次性记下所有功能，慢慢探索，反而更容易发现适合自己的角落。这里没有复杂的门槛，有的只是经过梳理的入口与温和的指引。</p>
+    </div>
+
+    <!-- 特点列表：网格卡片 -->
+    <div class="feature-grid">
+        <div class="feature-card">
+            <div class="card-icon">🧩</div>
+            <h3>模块化布局</h3>
+            <p>页面分区清晰，无论是资讯、导航还是辅助工具，都独立成块，随手可取。</p>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🕊️</div>
+            <h3>低干扰体验</h3>
+            <p>去除了冗余弹窗与过度推送，让注意力停留在你想看的内容上。</p>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">📱</div>
+            <h3>移动优先适配</h3>
+            <p>从手机到桌面，界面自动调整，段落间距、按钮大小都经过重新思考。</p>
+        </div>
+        <div class="feature-card">
+            <div class="card-icon">🔄</div>
+            <h3>持续更新节奏</h3>
+            <p>内容与功能保持迭代，每次访问都可能发现细微的改善与调整。</p>
+        </div>
+    </div>
+
+    <!-- 访问提醒（温和框） 再次嵌入链接 -->
+    <div class="reminder-block">
+        <span class="label">📌 访问提醒</span>
+        <span class="text">使用 <a href="https://cns-nangong28.com">南宫28</a> 时，建议保持浏览器为最新版本，以便获得完整的样式与功能支持。如遇加载延迟，可稍后刷新。</span>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <h2>◈ 常见疑问 · 简答摘要</h2>
+        <div class="faq-item">
+            <div class="faq-question">初次访问需要注册吗？</div>
+            <div class="faq-answer">公开区域可直接浏览，部分个性化功能可能需要简单注册，流程均以页面指引为准。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">遇到页面显示异常怎么办？</div>
+            <div class="faq-answer">可尝试刷新、切换网络或更换浏览器。如果问题持续，可通过站内反馈渠道描述情况。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">内容更新频率如何？</div>
+            <div class="faq-answer">维护团队会定期优化结构与信息，重要更新会体现在页面版本变化中。</div>
+        </div>
+    </div>
+
+    <!-- 温和结尾 -->
+    <div class="gentle-footer">
+        <span class="footnote">慢慢看，比匆匆划过更接近你想要的。</span>
+        <br><br>
+        <span style="opacity:0.7;">— 阅读愉快 · 保持好奇 —</span>
+    </div>
+</div>
+</body>
+</html>
